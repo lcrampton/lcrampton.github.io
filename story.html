@@ -8,7 +8,8 @@
         <style>
             body {
 				margin: 10%;
-				background: rgb(255, 235, 150);		}
+				background: rgb(24, 0, 20);
+				color: white;	}
 			h1 {
 				font-family: Heraldsquare Regular, garamond, Georgia, Times New Roman, serif;
 				font-size: 2.9em;	}
@@ -51,7 +52,7 @@
 				text-decoration: none;
 				color: sienna; }
 			table a:hover	{
-				background-color: rgb(160,256,200);	}
+				background-color: rgb(24, 0, 20);	}
 			nav {
 				letter-spacing: 4px;
 				text-align: right;
@@ -122,7 +123,7 @@
 			}
 			
 			.dropbtn {
-				background-color: rgb(255, 235, 150);
+				background-color: rgb(24, 0, 20);
 				color: sienna;
 				text-align: justify;
 				font-family: Century, Georgia, serif;
@@ -154,6 +155,83 @@
 			#badShadow	{
 				margin-bottom: -4px;
 				}
+
+			/* =========================================================
+			   LIGHTBOX  (colors borrowed from the dodecahedron homepage)
+			   ========================================================= */
+			:root { --sg-bg: rgb(24, 0, 20); --sg-edge: #ff6600; --sg-text: #ffdc00; }
+
+			/* ---- Inline photo on the page ---- */
+			.story-gallery { cursor: zoom-in; }
+			.story-gallery:focus-visible { outline: 3px solid var(--sg-edge); outline-offset: 3px; }
+			.story-gallery img { transition: opacity .25s; }
+			.sg-arrow {
+				position: absolute; top: 50%; transform: translateY(-50%);
+				width: 2.4em; height: 2.4em; border-radius: 50%;
+				border: 2px solid var(--sg-edge);
+				background: rgba(24, 0, 20, .55); color: var(--sg-text);
+				font-size: 1.1em; line-height: 1; cursor: pointer;
+				opacity: 0; transition: opacity .25s, background .25s, text-shadow .25s;
+			}
+			.sg-prev { left: 10px; }
+			.sg-next { right: 10px; }
+			.story-gallery:hover .sg-arrow,
+			.story-gallery:focus-within .sg-arrow { opacity: 1; }
+			.sg-arrow:hover, .sg-arrow:focus-visible, .sg-btn:hover, .sg-btn:focus-visible {
+				background: rgba(70, 20, 10, .92); color: white; outline: none;
+				text-shadow: 0 0 6px var(--sg-text), 0 0 14px var(--sg-edge);
+			}
+			.sg-count {
+				position: absolute; top: 8px; right: 10px; padding: 2px 8px;
+				background: rgba(24, 0, 20, .7); color: var(--sg-text);
+				font: .8em Century, Georgia, serif; border-radius: 10px;
+				opacity: 0; transition: opacity .25s;
+			}
+			.story-gallery:hover .sg-count, .story-gallery:focus-within .sg-count { opacity: 1; }
+			.story-gallery.single .sg-arrow, .story-gallery.single .sg-count { display: none; }
+
+			/* ---- Enlarged viewer ---- */
+			.sg-overlay[hidden] { display: none; }
+			.sg-overlay {
+				position: fixed; inset: 0; z-index: 1000;
+				display: flex; align-items: center; justify-content: center;
+				background: rgba(24, 0, 20, .94);
+			}
+			.sg-frame {
+				float: none; margin: 0; overflow: visible; text-align: center;
+				max-width: 86vw; max-height: 86vh;
+			}
+			.sg-big {
+				display: block; margin: 0 auto;
+				max-width: 86vw; max-height: 78vh; object-fit: contain;
+				border: 3px solid var(--sg-edge);
+				box-shadow: 0 0 14px var(--sg-edge), 0 0 34px rgba(255, 102, 0, .35);
+			}
+			.sg-caption {
+				margin-top: .6em; color: var(--sg-text);
+				font: italic 1.05em Century, Georgia, serif;
+			}
+			.sg-btn {
+				position: absolute; width: 2.6em; height: 2.6em; border-radius: 50%;
+				border: 2px solid var(--sg-edge); background: rgba(24, 0, 20, .8);
+				color: var(--sg-text); font-size: 1.3em; line-height: 1; cursor: pointer;
+				transition: background .25s, text-shadow .25s;
+			}
+			.sg-lb-prev { left: 2vw; top: 50%; transform: translateY(-50%); }
+			.sg-lb-next { right: 2vw; top: 50%; transform: translateY(-50%); }
+			.sg-close { top: 2vh; right: 2vw; }
+			.sg-lb-count {
+				position: absolute; bottom: 2vh; left: 0; right: 0; text-align: center;
+				color: var(--sg-text); font: .9em Century, Georgia, serif; opacity: .8;
+			}
+			.sg-overlay.single .sg-lb-prev, .sg-overlay.single .sg-lb-next, .sg-overlay.single .sg-lb-count { display: none; }
+			@media (prefers-reduced-motion: reduce) {
+				.sg-arrow, .sg-count, .story-gallery img { transition: none; }
+			}
+			/* Every clickable photo figure */
+			.sg-zoom { cursor: zoom-in; }
+			.sg-zoom:focus-visible { outline: 3px solid var(--sg-edge); outline-offset: 3px; }
+
         </style>
     </head>
     <body>
@@ -233,7 +311,7 @@
 		<p>In 2016, i took a sixteen-hour plane ride to Gaborone, Botswana for a semester abroad.&nbsp This is something i had really wanted to do, but it is also something we just do.&nbsp Doubt began swirling even before my plane ride and compounded after i landed.&nbsp Why was i here?&nbsp What was i to do with no language to learn and a bleak semi-arid zone stretched out before me?&nbsp I planned a trip east toward Mozambique, hoping that would be the cure, but ten to sixteen men jumped us in Johannesburg.&nbsp I ended up in a pretty angry, despondent, and anxious place for a lot of that trip.&nbsp Even so, there are few elations like those of ziplining across gorges in Eswatini's Malolotja National Park, or spilling from an eight-hour cramped bus ride onto the pristine white sand of Tofo Beach.&nbsp Life can be a wild ride sometimes.</p>
 		<p>Spending time there made me who i am.</p>
 		
-		<!-- ===== STORY LIGHTBOX (dodecahedron colors) ===== -->
+		<!-- Photo gallery: arrows/counter are filled in by the script (section 2) -->
 		<figure class="rightFigure story-gallery" tabindex="0"
 		        data-folder="Github_Images/AfricaImages"
 		        aria-label="Photo gallery. Press Enter to enlarge.">
@@ -245,247 +323,7 @@
 			<span class="sg-count" aria-hidden="true"></span>
 		</figure>
 
-		<!-- Enlarged viewer (one per page; hidden until a photo is clicked) -->
-		<div id="sgLightbox" class="sg-overlay" role="dialog" aria-modal="true" aria-label="Enlarged photo viewer" hidden>
-			<button type="button" class="sg-btn sg-close" aria-label="Close viewer">&times;</button>
-			<button type="button" class="sg-btn sg-lb-prev" aria-label="Previous photo">&#10094;</button>
-			<figure class="sg-frame">
-				<img class="sg-big" alt="">
-				<figcaption class="sg-caption"></figcaption>
-			</figure>
-			<button type="button" class="sg-btn sg-lb-next" aria-label="Next photo">&#10095;</button>
-			<div class="sg-lb-count" aria-live="polite"></div>
-		</div>
 
-		<style>
-			/* Colors borrowed from the dodecahedron homepage */
-			:root { --sg-bg: rgb(24, 0, 20); --sg-edge: #ff6600; --sg-text: #ffdc00; }
-
-			/* ---- Inline photo on the page ---- */
-			.story-gallery { cursor: zoom-in; }
-			.story-gallery:focus-visible { outline: 3px solid var(--sg-edge); outline-offset: 3px; }
-			.story-gallery img { transition: opacity .25s; }
-			.sg-arrow {
-				position: absolute; top: 50%; transform: translateY(-50%);
-				width: 2.4em; height: 2.4em; border-radius: 50%;
-				border: 2px solid var(--sg-edge);
-				background: rgba(24, 0, 20, .55); color: var(--sg-text);
-				font-size: 1.1em; line-height: 1; cursor: pointer;
-				opacity: 0; transition: opacity .25s, background .25s, text-shadow .25s;
-			}
-			.sg-prev { left: 10px; }
-			.sg-next { right: 10px; }
-			.story-gallery:hover .sg-arrow,
-			.story-gallery:focus-within .sg-arrow { opacity: 1; }
-			.sg-arrow:hover, .sg-arrow:focus-visible, .sg-btn:hover, .sg-btn:focus-visible {
-				background: rgba(70, 20, 10, .92); color: white; outline: none;
-				text-shadow: 0 0 6px var(--sg-text), 0 0 14px var(--sg-edge);
-			}
-			.sg-count {
-				position: absolute; top: 8px; right: 10px; padding: 2px 8px;
-				background: rgba(24, 0, 20, .7); color: var(--sg-text);
-				font: .8em Century, Georgia, serif; border-radius: 10px;
-				opacity: 0; transition: opacity .25s;
-			}
-			.story-gallery:hover .sg-count, .story-gallery:focus-within .sg-count { opacity: 1; }
-			.story-gallery.single .sg-arrow, .story-gallery.single .sg-count { display: none; }
-
-			/* ---- Enlarged viewer ---- */
-			.sg-overlay[hidden] { display: none; }
-			.sg-overlay {
-				position: fixed; inset: 0; z-index: 1000;
-				display: flex; align-items: center; justify-content: center;
-				background: rgba(24, 0, 20, .94);
-			}
-			.sg-frame {
-				float: none; margin: 0; overflow: visible; text-align: center;
-				max-width: 86vw; max-height: 86vh;
-			}
-			.sg-big {
-				display: block; margin: 0 auto;
-				max-width: 86vw; max-height: 78vh; object-fit: contain;
-				border: 3px solid var(--sg-edge);
-				box-shadow: 0 0 14px var(--sg-edge), 0 0 34px rgba(255, 102, 0, .35);
-			}
-			.sg-caption {
-				margin-top: .6em; color: var(--sg-text);
-				font: italic 1.05em Century, Georgia, serif;
-			}
-			.sg-btn {
-				position: absolute; width: 2.6em; height: 2.6em; border-radius: 50%;
-				border: 2px solid var(--sg-edge); background: rgba(24, 0, 20, .8);
-				color: var(--sg-text); font-size: 1.3em; line-height: 1; cursor: pointer;
-				transition: background .25s, text-shadow .25s;
-			}
-			.sg-lb-prev { left: 2vw; top: 50%; transform: translateY(-50%); }
-			.sg-lb-next { right: 2vw; top: 50%; transform: translateY(-50%); }
-			.sg-close { top: 2vh; right: 2vw; }
-			.sg-lb-count {
-				position: absolute; bottom: 2vh; left: 0; right: 0; text-align: center;
-				color: var(--sg-text); font: .9em Century, Georgia, serif; opacity: .8;
-			}
-			.sg-overlay.single .sg-lb-prev, .sg-overlay.single .sg-lb-next { display: none; }
-			@media (prefers-reduced-motion: reduce) {
-				.sg-arrow, .sg-count, .story-gallery img { transition: none; }
-			}
-		</style>
-
-		<script>
-		(function () {
-			/* ===== Settings you can change ===== */
-			var USER = "lcrampton";
-			var REPO = "lcrampton.github.io";
-			var BRANCH = "master";
-			/* Backup list, used only if GitHub's folder listing cannot be reached.
-			   File names must match exactly (spaces are fine). */
-			var BACKUP = {
-				"Github_Images/AfricaImages": [
-					"Big Daddy Dune.JPG", "Malolotja.jpg"
-				]
-			};
-
-			var overlay = document.getElementById("sgLightbox");
-			var bigImg = overlay.querySelector(".sg-big");
-			var bigCap = overlay.querySelector(".sg-caption");
-			var bigCount = overlay.querySelector(".sg-lb-count");
-			var active = null;      // gallery currently shown in the viewer
-			var lastFocus = null;   // element to return focus to on close
-			var wheelLock = false;  // keeps one scroll "notch" = one photo
-
-			function rawUrl(path) {
-				return "https://raw.githubusercontent.com/" + USER + "/" + REPO + "/" + BRANCH + "/" +
-					path.split("/").map(encodeURIComponent).join("/");
-			}
-			// "Red Dunes in Namibia.JPG" -> "Red Dunes in Namibia"
-			function nameToCaption(path) {
-				return decodeURIComponent(path.split("/").pop()).replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
-			}
-
-			document.querySelectorAll(".story-gallery").forEach(function (fig) {
-				var img = fig.querySelector("img");
-				var cap = fig.querySelector("figcaption");
-				var counter = fig.querySelector(".sg-count");
-				var folder = fig.getAttribute("data-folder");
-				// Start with the photo already in the page so nothing looks broken while loading.
-				var g = { fig: fig, i: 0, photos: [{ src: img.src, alt: img.alt, caption: cap.textContent }] };
-
-				function show(n) {
-					var len = g.photos.length;
-					g.i = (n + len) % len;   // wraps around at either end
-					var p = g.photos[g.i];
-					img.src = p.src; img.alt = p.alt; cap.textContent = p.caption;
-					counter.textContent = (g.i + 1) + " / " + len;
-					if (active === g) paintViewer();
-				}
-				g.show = show;
-
-				function setPhotos(paths) {
-					var first = g.photos[0];
-					var list = paths.map(function (p) {
-						var src = rawUrl(p);
-						// Keep the hand-written caption/alt for the page's original photo.
-						if (decodeURIComponent(src) === decodeURIComponent(first.src)) return first;
-						var c = nameToCaption(p);
-						return { src: src, alt: c, caption: c };
-					});
-					// Make sure the page's original photo stays first.
-					list = list.filter(function (p) { return p !== first; });
-					g.photos = [first].concat(list);
-					fig.classList.toggle("single", g.photos.length < 2);
-					show(0);
-				}
-
-				fig.classList.add("single");
-				if (folder && folder.indexOf("[") === -1) {
-					// Ask GitHub for the folder's contents (public repos need no key).
-					fetch("https://api.github.com/repos/" + USER + "/" + REPO + "/contents/" +
-						  folder.split("/").map(encodeURIComponent).join("/") + "?ref=" + BRANCH)
-						.then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-						.then(function (files) {
-							setPhotos(files
-								.filter(function (f) { return f.type === "file" && /\.(jpe?g|png|gif|webp)$/i.test(f.name); })
-								.sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { numeric: true }); })
-								.map(function (f) { return f.path; }));
-						})
-						.catch(function () {
-							setPhotos((BACKUP[folder] || []).filter(function (n) { return n.indexOf("[") === -1; })
-								.map(function (n) { return folder + "/" + n; }));
-						});
-				}
-
-				fig.querySelector(".sg-prev").addEventListener("click", function (e) { e.stopPropagation(); show(g.i - 1); });
-				fig.querySelector(".sg-next").addEventListener("click", function (e) { e.stopPropagation(); show(g.i + 1); });
-				fig.addEventListener("click", function () { openViewer(g); });
-				fig.addEventListener("keydown", function (e) {
-					if (e.target !== fig) return;           // let the arrow buttons handle their own keys
-					if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openViewer(g); }
-					if (e.key === "ArrowLeft") show(g.i - 1);
-					if (e.key === "ArrowRight") show(g.i + 1);
-				});
-			});
-
-			function paintViewer() {
-				var p = active.photos[active.i];
-				bigImg.src = p.src; bigImg.alt = p.alt; bigCap.textContent = p.caption;
-				bigCount.textContent = (active.i + 1) + " / " + active.photos.length;
-				overlay.classList.toggle("single", active.photos.length < 2);
-			}
-			function openViewer(g) {
-				active = g; lastFocus = document.activeElement;
-				paintViewer();
-				overlay.hidden = false;
-				document.body.style.overflow = "hidden";   // stop the page scrolling behind
-				overlay.querySelector(".sg-close").focus();
-			}
-			function closeViewer() {
-				overlay.hidden = true; active = null;
-				document.body.style.overflow = "";
-				if (lastFocus) lastFocus.focus();
-			}
-			function step(d) { if (active) active.show(active.i + d); }
-
-			overlay.querySelector(".sg-close").addEventListener("click", closeViewer);
-			overlay.querySelector(".sg-lb-prev").addEventListener("click", function () { step(-1); });
-			overlay.querySelector(".sg-lb-next").addEventListener("click", function () { step(1); });
-			// Click the enlarged photo for the next one; click the dark backdrop to close.
-			bigImg.addEventListener("click", function () { step(1); });
-			overlay.addEventListener("click", function (e) { if (e.target === overlay) closeViewer(); });
-
-			// Mouse wheel / trackpad scroll moves through photos.
-			overlay.addEventListener("wheel", function (e) {
-				e.preventDefault();
-				if (wheelLock || Math.abs(e.deltaY) + Math.abs(e.deltaX) < 10) return;
-				step((e.deltaY || e.deltaX) > 0 ? 1 : -1);
-				wheelLock = true; setTimeout(function () { wheelLock = false; }, 350);
-			}, { passive: false });
-
-			// Phone swipes.
-			var startX = null;
-			overlay.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
-			overlay.addEventListener("touchend", function (e) {
-				if (startX === null) return;
-				var dx = e.changedTouches[0].clientX - startX;
-				if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
-				startX = null;
-			});
-
-			// Keyboard: arrows to move, Escape to close, Tab stays inside the viewer.
-			document.addEventListener("keydown", function (e) {
-				if (overlay.hidden) return;
-				if (e.key === "Escape") closeViewer();
-				else if (e.key === "ArrowRight") step(1);
-				else if (e.key === "ArrowLeft") step(-1);
-				else if (e.key === "Tab") {
-					var btns = Array.prototype.filter.call(overlay.querySelectorAll("button"),
-						function (b) { return b.offsetParent !== null; });
-					var i = btns.indexOf(document.activeElement);
-					e.preventDefault();
-					btns[(i + (e.shiftKey ? -1 : 1) + btns.length) % btns.length].focus();
-				}
-			});
-		})();
-		</script>
-		<!-- ===== END STORY LIGHTBOX ===== -->
 		
 		<p>My mood started clearing up in the second half of my stay, perhaps because it was coming to a close, perhaps because it is exceedingly difficult to frown while tracking rhinoceroses.&nbsp But i also made a ten-day excursion into Namibia.&nbsp <!--Donald Trump won the presidency and the motherfucking Republican party took the House and Senate while i was on the Atlantic coast in Swakopmund, which sullied an otherwise rapturous trip.&nbsp -->Namibia utterly changed me.&nbsp The Earth is a magnificent place.&nbsp I asked myself if the sky looks bigger in Africa; it is difficult to explain because it is difficult to comprehend.&nbsp Standing in the Sossusvlei, or sitting six feet from flamingos in Walvis Bay, or watching a thunderstorm tumble over the mountains around Windhoek and overtake you, you cannot shake the sense that this planet will one day rise up around you and swallow whole everything humanity holds dear.&nbsp The sun beats down.&nbsp The frigid ocean rolls in and out.&nbsp The wind blows orange sand across your arms and legs, scrubbing away the old you.</p>
 		
@@ -498,7 +336,7 @@
 		But Chef Sean told me i looked sharp, and they were looking for sharp.&nbsp "We don't usually hire people with no experience, but you seem like a team player," he said.&nbsp</p>
 		<p>Chef Sean hired me.&nbsp </p>
 		<p>A vision of a different kind of life began to take shape.&nbsp Maybe mine would not be what i had been pursuing.&nbsp Somehow, i might enter a world that was never my own.&nbsp With no real reference point for three-dollar sign American cuisine, i fucked up a lot.&nbsp Once, a patron sent back their crab claw cocktail because i had failed to notice that the crab had gone sour.&nbsp I genuinely thought that crab cocktail just smelled like that.&nbsp Persistently letting down your new homies and disappointing your mentors takes an emotional toll.</p>
-		<p>I did not find the kitchen environment abusive, at least in those early days before staff changed over.&nbsp Chef Sean might have had a menacing air, and he took to calling me "Twinkletoes" behind my back.&nbsp But he was willing to teach me, treat me like a team member, and even forgive me.&nbsp One evening, i had a question, and to get his attention, i said "Yo Sean."&nbsp He grimaced around the eyes and reminded me in a single word: "Chef."&nbsp A beat passed in which i felt a rare combination of alarm, indignation, and embarrassment.&nbsp And i restarted.&nbsp "Chef..."&nbsp He was Chef to me from then on.</p>
+		<p>I did not find the kitchen environment abusive, at least in those early days before staff changed over.&nbsp Chef Sean might have had a menacing air, and he took to calling me "Twinkletoes" behind my back (i later thought this would make for a good moniker if i ever entered competitions in mixed martial arts or wrestling).&nbsp But he was willing to teach me, treat me like a team member, and even forgive me.&nbsp One evening, i had a question, and to get his attention, i said "Yo Sean."&nbsp He grimaced around the eyes and reminded me in a single word: "Chef."&nbsp A beat passed in which i felt a rare combination of alarm, indignation, and embarrassment.&nbsp And i restarted.&nbsp "Chef..."&nbsp He was Chef to me from then on.</p>
 		<p>Early on, i was learning most of the day, every day, trying to soak it all in.&nbsp Partly, that was to try to avoid more disasters, but i was also enjoying myself.&nbsp At least i was busy, right?&nbsp Soon, Chef Sean left to work in the Trump Hotel.&nbsp His successor, Chef David, was an improvement in many ways, picking up a greater share of the work, simplifying the menu, bringing on a talented pastry chef, and mentoring the staff.&nbsp He even got me a raise.&nbsp The hard lessons kept coming, though.&nbsp I still often ask myself if i am having a "Give me the fucking bread" moment (think Gordion Knot).&nbsp Nothing good ever lasts, and that seems to also be true of things that are not yet as bad as they can be.</p>
 		<p>Chef David departed in the spring.&nbsp Ownership brought in Chef Morales (nominative antideterminism) to helm the ship; the ship was losing steam, coasting towards its final port of call, and everyone seemed to know it except Chef.&nbsp This restaurant was built like a Carnival cruise with two or three hundred seats and (purportedly real) gold leaf set into the ceiling.&nbsp We rarely broke a hundred patrons in a night towards the end there.&nbsp By then, though, i knew how to do stuff.&nbsp Sundays were always slow, so at times i ended up working raw bar, charcuterie and cheese, pizza, salad, and pastry all at the same time (these courses tend to fire at different times).&nbsp Every week or so, we had a fresh face on the grill.&nbsp We usually had to measure waitstaff tenure in days.&nbsp Towels and aprons grew scarce.&nbsp Checks starting hitting late.&nbsp Colleagues wiser than me were looking for the exits.&nbsp Our talented pastry chef announced his departure to the ire of Chef Morales.&nbsp Morales requested the pastry chef's recipes, which is kind of wild to begin with.&nbsp But then i heard him say "You'll get your paycheck when I get my recipes," which is totally not cool.&nbsp I put in my two weeks that night, white-knuckling a mop handle.&nbsp Morales asked me to define the word "nefarious" over the mop bucket (i still flinch at not using "pernicious," which better fit the context).&nbsp I am proud of myself for this.&nbsp It was kind of my first time standing up for someone.</p>
 		
@@ -526,7 +364,7 @@
 		<h2 id="walkabout">Walkabout</h2>
 		<p>I have always wondered what would happen if i started walking.&nbsp I had planned to try this for years, but a pandemic thwarted me when it became most possible.&nbsp Following a year and a half of postponement, i tried it in spite of everything.</p>
 		<p>Only the hot open road lay between the world and me.&nbsp Have you ever not known where or how you are going to sleep for the night?</p>
-		<p>I left Fogelsville in the middle of August with no reservations, but i was running low on antidepressants.&nbsp I made it most of the way to Reading before the sun began to set, and i caught a ride from a friendly couple in a minivan.&nbsp I stayed the night under and around the pagoda in a chilling drizzle.&nbsp This is where i learned that one can sleep through the lightest of drizzles, but not through raindrops seasoning the face with gumption.&nbsp I woke and walked halfway to Pottstown, and a man in a white utility van picked me up.&nbsp He dropped me a few blocks from the transit station and told me "You'll probably be okay."&nbsp I utilized public transit from there to downtown Philadelphia, where i slept on a college campus.&nbsp Transit took me—slowly—from there to Washington, DC, where i slept on a college campus, then met a friend and recouped a little rest.</p>
+		<p>I left Fogelsville in the middle of August with no reservations, but i was running low on antidepressants.&nbsp I made it most of the way to Reading before the sun began to set, and i caught a ride from a friendly couple in a minivan.&nbsp I stayed the night under and around the pagoda in a chilling drizzle.&nbsp This is where i learned that one can sleep through the lightest of drizzles, but not through raindrops seasoning the face with gumption.&nbsp I woke and walked halfway to Pottstown, and a man in a white utility van picked me up.&nbsp Disappointingly, he never offered me candy.&nbsp Though he did divulge this nugget of wisdom, lowering his voice in the van's cabin: "Everybody around Philly has a car, SEPTA black folks."&nbsp Incredible.&nbsp Van guy dropped me a few blocks from the transit station and told me "You'll probably be okay."&nbsp I utilized public transit from there to downtown Philadelphia, where i slept on a college campus.&nbsp Transit took me—slowly—from there to Washington, DC, where i slept on a college campus, then met a friend and recouped a little rest.</p>
 		<figure class="leftFigure">
 			<img src="https://raw.githubusercontent.com/lcrampton/lcrampton.github.io/master/Github_Images/Walkabout%20Lucas.jpg" align="right" width="300px" alt="Lucas on Walkabout">
 			<figcaption class="leftFigCaption">Lucas on Walkabout</figcaption>
@@ -534,10 +372,10 @@
 		<p>A light rail and bus got me to Lorton, Virginia, where i found a nice construction site with swivel chairs to stretch out for a night.&nbsp It was Saturday night, so i figured no construction crew would show up early on a Sunday, and i could sleep with impunity at least until morning.&nbsp Nevertheless, shoveling sounds put the fear of discovery in me before 0800.&nbsp I slinked out and around the back, <i>schloop</i>ed into shin-deep mud, and hopped the fence.</p>
 		<p>Lorton happens to be the northern terminus of the daily Auto Train to Orlando.&nbsp Unfortunately, i did not know that at the time.&nbsp I walked south near the rails and watched the northbound train roll slowly into the station in the morning.&nbsp I walked a lot that day, and ended up along I-95 with a thumb out.&nbsp Harold (name changed) picked me up, and the evening was still young.&nbsp He bought me chili at the Hard Times Cafe, took me to a car meet, and dropped me in Richmond the next day and made sure i got on a bus.</p>
 		<p>This series of buses is where my rope ran out.&nbsp Withdrawal from selective seretonin reputake inhibitors is difficult enough when one has a bed in which to sleep.&nbsp I fled the road for my aunt in Atlanta.&nbsp I rode the MARTA (nothing smarter!) to North Springs station and, having arrived a little early, noodled on the <a href="https://goo.gl/maps/TXa5bHT1k4wXd5t68">public piano</a> there.&nbsp A lady gave me a dollar.&nbsp Maybe i looked that rough.&nbsp I flew back to Newark after ten days on walkabout.</p>
-		<p>My honest advice to anyone thinking about doing this is to not turn back when you start thinking you need to turn back.&nbsp Stick with it a little longer.&nbsp I lived and died ten times per day in those days.&nbsp Recapping at the end of each day, wherever i happened to be laying my head, my mind boggled at how much happened between sunrise and turning in for the night.&nbsp (If you are my child reading this, know that i am being hyperbolic and you should refrain from this sort of activity because your world is different.&nbsp Now stop reading.)</p>
-		<p> Okay, now.&nbsp For most of the rest of you: I regret cutting this walkabout short.&nbsp I suspect it will be among my greatest regrets on my deathbed.&nbsp Maybe i am still not done.&nbsp The road is the teacher of all things.</p>
-		<p>I needed a mental tune-up.&nbsp I told someone "I am not done," and i was not.&nbsp I volunteered briefly at an animal shelter.&nbsp My father and i embraced anti-lawn action and buried swathes of his lawn in cardboard and compost.&nbsp <!--I also got therapy.&nbsp -->I spent two months convalescing and helping my neighbor flip a local elected office for more responsive local governance.&nbsp We happened to win our race, and the exposure to local politics was itself an education.
+		<p>I needed a mental tune-up.&nbsp I volunteered briefly at an animal shelter.&nbsp My father and i embraced anti-lawn action and buried swathes of his lawn in cardboard and compost.&nbsp I spent two months convalescing and helping my neighbor flip a local elected office for more responsive local governance.&nbsp We happened to win our race, and the exposure to local politics was itself an education.&nbsp (If you are my child reading this, know that you should refrain from this sort of activity because your world is different.&nbsp Now stop reading.)
 		</p>
+		<p> Okay, now.&nbsp For most of the rest of you: I regret cutting this walkabout short.&nbsp I suspect it will be among my greatest regrets on my deathbed.&nbsp I told someone "I'm not done" as i made my return to Allentown.&nbsp Maybe i am still not done.&nbsp The road is the teacher of all things.</p>
+		<p>My honest advice to anyone thinking about doing this is to not turn back when you start thinking you need to turn back.&nbsp Stick with it a little longer.&nbsp I lived and died ten times per day in that dense time.&nbsp Recapping at the end of each day, wherever i happened to be laying my head, my mind boggled at how much happened between sunrise and turning in for the night.&nbsp </p>
 		
 		<h2 id="backpack">Backpacking In Central America</h2>
 		<figure class="rightFigure">
@@ -545,7 +383,8 @@
 		<figcaption class="rightFigCaption">Lucas jumps into Lake Atitlán.</figcaption>
 		</figure>
 			
-		<p>I landed in Panama City on Halloween; my gate agent at Newark Liberty International had dressed as Dracula.&nbsp In Panama, i would seek out nonprofits that needed volunteers, and continue searching in Costa Rica.&nbsp This would ultimately prove fruitless.&nbsp But travel is the teacher of all subjects, professor in all departments.&nbsp There is no wasting time on the road.</p>
+		<p>Indeed, i was not done.</p>
+		<p>I landed in Panama City on Halloween; my gate agent at Newark Liberty International had dressed as Dracula.&nbsp In Panama, i would seek out nonprofits that needed volunteers, and continue searching in Costa Rica.&nbsp This would ultimately prove fruitless.&nbsp But travel is the teacher of all subjects, professor in all departments.&nbsp There is no wasted time on the road.</p>
 		<p>I worked my way from Panama City to Mexico City over the course of the next two months.&nbsp Two months is not enough time to cover all this ground thoroughly.&nbsp But i remained efficient and busy almost every day.&nbsp At La Fortuna, Costa Rica, i swam in a volcanic crater.&nbsp In Granada, Nicaragua, i ran the dance floor late into the night.&nbsp Before leaving Nicaragua, i got lost on Volcán Telica, but stumbled through wild brush to watch the sun set.&nbsp In Honduras, i spoke with Axel in La Tigra National Park, and assured him that if he learned English, his hair would not turn blond.&nbsp In San Salvador, i watched intently while ladies prepared pupusas, then budged in and formed them with my own hands.&nbsp In Guatemala (for the second time), i made Canadian friends around Lake Atitlán and jumped off a cliff.&nbsp In Mexico, i took a boat ride through a magnificent canyon and ate a chili-fried grasshopper.</p>
 		<p>We may live in an era of too many main characters.&nbsp That whole generational content creator discourse may or may not be useful.&nbsp But i found myself requiring exertion to shake off the personal fable perspective too late in my life.&nbsp I have needed (and may still) to grind down my grandiose sense of self to bring perception closer to reality, and to be perhaps more bearable.&nbsp So one of the lines i came up with was "The sooner you realize that you are a minor character in someone else's story—and that you may have already played your part—the sooner you can go on living your life."&nbsp The first half is to demand solipsism's resignation; the second is to dangle a reward for agreeing.&nbsp I do indeed accept an absurd outlook on the meaning of life.&nbsp <!--We got here on accident.&nbsp Finding purpose in your life may be healthy or even noble, but it is conventional.&nbsp That is, the purpose cannot really escape the confines of your life and your society; neither divinity nor cosmos will ever smile on you.&nbsp -->So the line is more of a heuristic to get myself to feel what i already believe.&nbsp I could see the truth of it; the mantra carried me there to reside with it.</p>
 		<p>A side effect of this particular mantra, when repeated enough to deconstruct it and intermix new meaning, is that one begins looking for parts to play, or to have played.&nbsp Idle thoughts turn to past incidents and wonder which interactions with more compelling individuals might have been our time to surface from anonymous depths to the limelight of the overarching Narrative.&nbsp This behavior is, plainly, divorced from the direction of the original thesis and risks rebounding into the same solipsism.&nbsp Nevertheless, it persists.</p>
@@ -562,7 +401,7 @@
 		<p>Twenty twenty-one was a year of displacement and interstice; 2022 continued in that spirit, though i had hoped to settle.</p>
 		<p>Soon after returning to the United States, Omicron kicked into top gear.&nbsp I traveled to Nashville during the week of New Year's day, and somewhere along the way, the virus caught me.&nbsp Despite two Johnson-and-Johnson vaccines, it made me cough a dry cough, gave me a migraine, and submerged my sinuses.&nbsp But i slept long sleeps, and it mostly cleared up within ten days—mostly.&nbsp As of the middle of February, i still could not smell much for long.&nbsp By spring, my sense of smell was back, but many scents smelled <em>different</em>.&nbsp That wore off, or perhaps i grew accustomed to the new olfaction.</p>
 		<p>By mid-2022, the people for whom i was most worried about contracting the virus had contracted the virus, and survived.&nbsp I wanted to say it was over, but it was not; i was still afraid of catching the damn thing again.&nbsp Excuse my French.&nbsp But certainly we who acted in the collective interest and masked, distanced, avoided gatherings, and got vaccinated have earned the privilege of ire towards those who did not, and prolonged and deepened this pandemic.&nbsp I survived coronavirus disease 2019, and i was able to work from home, and, frankly, did okay in its immediate wake.&nbsp But i will never be twenty-five again.&nbsp Maybe i did not want to spend that youth building puzzles or watching television on warm Saturday nights.&nbsp I had envisioned that part of my life differently, and deferred that vision.&nbsp I would have liked to meet new people.</p>
-		<p>But such are mere personal grievances.&nbsp We cannot forget the <span id="CovidGlobalDeaths"><a href="https://coronavirus.jhu.edu/map.html">6,881,955</a></span> people lying dead from the disease.&nbsp Or the countless other disturbances in the global socio-economic fabric of life.&nbsp Without doubt, political considerations, gullibility, and callousness exacerbated this omnicrisis.</p>
+		<p>But such are mere personal grievances.&nbsp We cannot forget the <span id="CovidGlobalDeaths"><a href="https://data.who.int/dashboards/covid19/deaths?n=c">6,881,955</a></span> people lying dead from the disease.&nbsp Or the countless other disturbances in the global socio-economic fabric of life.&nbsp Without doubt, political considerations, gullibility, and callousness exacerbated this omnicrisis.</p>
 		
 		<h2>Chicago</h2>
 		<figure class="leftFigure">
@@ -637,7 +476,7 @@
 				<li>a guitar</li>
 				<li>disconnected walks - Leave the phone at home and find a trail in the woods.</li>
 			</ul>
-		<p>There are, of course, strategies from cognitive behavioral psychology with more staying power.&nbsp Mindfulness, if perfected, is probably the closest mental state there is to the opposite of the digital addiction mindset.&nbsp Often, we encounter digital content at the mouth of the labyrinthine anxiety-avoidance cycle.&nbsp It follows that lowering our base level of anxiety can help, too.		</p>
+		<p>There are, of course, strategies from cognitive behavioral psychology with more staying power.&nbsp Mindfulness is probably the closest mental state there is to the opposite of the digital addiction mindset.&nbsp Often, we encounter digital content at the mouth of the labyrinthine <a href="https://en.wikipedia.org/wiki/Avoidance_coping">anxiety-avoidance cycle</a>.&nbsp It follows that lowering our base level of anxiety can help, too.		</p>
 		
 		<h2>Running</h2>
 		<p>I began running competitively in eighth grade.&nbsp It keeps me sane and offers a little taste of <a href="https://www.youtube.com/watch?v=b-iGZPtWXzE">wild</a> living.&nbsp Moving quickly on one's feet potentiates freedom.&nbsp I know that at any given moment, i can put several miles between myself and my point of origination within an hour, should the need arise.</p>
@@ -686,42 +525,291 @@
 		<p>It felt good to inaugurate an ultrathon in my hometown—and to place.&nbsp This may have reinvigorated my drive to run a fast marathon and longer ultrathons.&nbsp And i got a cool plank!</p>
 		
 		<h2>Service</h2>
-		<p>When I worked at the National Kidney Foundation, we were a small team in the DC field office, which required me to take on multiple functions across fundraising, administration, and programming.&nbsp One of our long-running programs was a kidney disease screening for the public.&nbsp NKF funding staffed and marketed the event, where members of the public could receive a blood pressure reading and urinalysis at no cost.</p>
-		<p>The screenings were on hiatus when I joined the Kidney Foundation, but resumed several months later.&nbsp There was an obstacle, however: the person who typically ran the urinalysis machine no longer worked with NKF.&nbsp We needed a volunteer to learn how to work the machine and to run it during monthly screenings.&nbsp I volunteered.&nbsp I knew very little about medical testing, but I saw an opportunity to learn something new and to face down my latent phobia of medical practice (I used to faint a lot) while serving the community.&nbsp Dipping test strips in the urine samples of strangers is not a particularly pleasant way to spend Wednesday afternoons, but to live ethically sometimes demands sacrifice.</p>
-		<p>When I began, it became clear that I was to deliver the screening results—providing an untrained consultation.&nbsp Ideally, there probably should have been a social worker between me and the participants.&nbsp While most of the results were good results, we marketed to at-risk populations, so many tests were worrying.&nbsp Delivering these results was a delicate task; I had to recognize my limitations while maintaining a measure of urgency.&nbsp Some people might have been finding out for the first time that their kidney function was impaired.&nbsp I approached these discussions with as much tact and sincerity as I could at that young age.&nbsp I am many years into adulthood now, but I still sometimes feel naive or humbled by certain professional situations.&nbsp Characteristic anxiety can explain some of that, but maybe every “grown-up” feels this way sometimes.&nbsp Adulthood often requires taking on responsibility in spite of that feeling.</p>
-		<p>The Kidney Foundation eventually reprioritized its funding away from free screenings, and when the pandemic began, the screenings were definitely canceled.&nbsp Quarantine left me with spare time and spare civic animus, which I directed towards a new discovery: mutual aid.&nbsp In the heat of the first pandemic summer, I felt comparatively well-off, with plenty left to give.&nbsp Mutual aid offered to me what modern life had thus far failed to provide: a sense of belonging.&nbsp At the weekly food pantry, I could make good use of my passable Spanish and supple young back muscles packing, organizing, and distributing groceries to people who needed assistance getting through an unprecedented time.&nbsp The patrons were strangers who were, in fact, my neighbors.&nbsp Many of them probably lacked access to or distrusted state-sanctioned resources.&nbsp The food pantry became a de facto political education center mobilizing and empowering those marginalized neighbors.&nbsp In that, I realized that even in the omnicrisis of the summer of 2020, I had more latitude than others to agitate in-person for political change.&nbsp Marginalized people do not need perfect allies, but advocates.&nbsp When the time came to demonstrate, to call for better, I showed up, not only for myself, but for people who could not risk it.&nbsp The sign I carried read “Meet your neighbors.”  Hauling bags of flour and rice while sweating through a mask was not the most pleasant Saturday morning experience, but I matured through that commitment.</p>
-		<p>I have since relocated, but the commitment continues in my current community, where I volunteer with North Brooklyn Mutual Aid and advocate for greater pedestrianization.</p>
+		<p>When i worked at the National Kidney Foundation, we were a small team in the DC field office, which required me to take on multiple functions across fundraising, administration, and programming.&nbsp One of our long-running programs was a kidney disease screening for the public.&nbsp NKF funding staffed and marketed the event, where members of the public could receive a blood pressure reading and urinalysis at no cost.</p>
+		<p>The screenings were on hiatus when i joined the Kidney Foundation, but resumed several months later.&nbsp There was an obstacle, however: the person who typically ran the urinalysis machine no longer worked with NKF.&nbsp We needed a volunteer to learn how to work the machine and to run it during monthly screenings.&nbsp I volunteered.&nbsp I knew very little about medical testing, but i saw an opportunity to learn something new and to face down my latent phobia of medical practice (I used to faint a lot) while serving the community.&nbsp Dipping test strips in the urine samples of strangers is not a particularly pleasant way to spend Wednesday afternoons, but to live ethically sometimes demands sacrifice.</p>
+		<p>When i began, it became clear that i was to deliver the screening results—providing an untrained consultation.&nbsp Ideally, there probably should have been a social worker between me and the participants.&nbsp While most of the results were good results, we marketed to at-risk populations, so many tests were worrying.&nbsp Delivering these results was a delicate task; i had to recognize my limitations while maintaining a measure of urgency.&nbsp Some people might have been finding out for the first time that their kidney function was impaired.&nbsp I approached these discussions with as much tact and sincerity as i could at that age.&nbsp I am many years into adulthood now, but i still sometimes feel naive or humbled by certain professional situations.&nbsp Characteristic anxiety can explain some of that, but maybe every “grown-up” feels this way sometimes.&nbsp Adulthood often requires taking on responsibility in spite of that feeling.</p>
+		<p>The Kidney Foundation eventually reprioritized its funding away from free screenings, and when the pandemic began, the screenings were definitely canceled.&nbsp Quarantine left me with spare time and spare civic animus, which i directed towards a new discovery: mutual aid.&nbsp In the heat of the first pandemic summer, i felt comparatively well-off, with plenty left to give.&nbsp Mutual aid offered to me what modern life had thus far failed to provide: a sense of belonging.&nbsp At the weekly food pantry, i could make good use of my passable Spanish and supple young back muscles packing, organizing, and distributing groceries to people who needed assistance getting through an unprecedented time.&nbsp The patrons were strangers who were, in fact, my neighbors.&nbsp Many of them probably lacked access to or distrusted state-sanctioned resources.&nbsp The food pantry became a de facto political education center mobilizing and empowering those marginalized neighbors.&nbsp In that, i realized that even in the omnicrisis of the summer of 2020, i had more latitude than others to agitate in-person for political change.&nbsp Marginalized people do not need perfect allies, but advocates.&nbsp When the time came to demonstrate, to call for better, i showed up, not only for myself, but for people who could not risk it.&nbsp The sign i carried read “Meet your neighbors.”&nbsp Hauling bags of flour and rice while sweating through a mask was not the most pleasant Saturday morning experience, but i matured through that commitment.</p>
 		<p>Mutual aid sometimes positions itself at odds with the wider world of 501(c)(3) nonprofits.&nbsp They indeed stem from different philosophies.&nbsp But both are part of civil society.&nbsp Civil society is powerfully pro-social and anti-authoritarian because it offers an alternative to government-sanctioned and corporate-sponsored social organization.&nbsp Strong communities and neighbors who support one another make for more active and resilient citizens.&nbsp Mutual aid will always be worthwhile, even if it were to never give me anything back, because the alternative might be to allow someone else to dictate our possibilities.&nbsp Part of my goal in my career is to expand civil society and build community.&nbsp That can mean joining mutual aid efforts and nonprofit programs where they already exist or iterating where they do not.&nbsp There are many lifetimes worth of wisdom to share with neighbors, and so much room to grow.</p>
-		<p>For that, I dutifully volunteer.</p>
+		<p>For that, i dutifully volunteer.</p>
 		
 		
 		<h2>Solitude</h2>
 		<p><a href="https://youtu.be/IciE-JatODY?si=DM8PWAZJtNAUl3VV&t=54">Hey.</a></p>
 		
+		<h2>Time and the Fungibility of Experience</h2>
+		<p>👷🏗🚧️</p>
+		
 		<br line-height="4em">
 		
+		<!-- Enlarged photo viewer, shared by every figure (hidden until a photo is clicked) -->
+		<div id="sgLightbox" class="sg-overlay" role="dialog" aria-modal="true" aria-label="Enlarged photo viewer" hidden>
+			<button type="button" class="sg-btn sg-close" aria-label="Close viewer">&times;</button>
+			<button type="button" class="sg-btn sg-lb-prev" aria-label="Previous photo">&#10094;</button>
+			<figure class="sg-frame">
+				<img class="sg-big" alt="">
+				<figcaption class="sg-caption"></figcaption>
+			</figure>
+			<button type="button" class="sg-btn sg-lb-next" aria-label="Next photo">&#10095;</button>
+			<div class="sg-lb-count" aria-live="polite"></div>
+		</div>
+
+		<!-- ===== ALL PAGE SCRIPTS (one block; runs after the page content) ===== -->
 		<script>
+		/* =========================================================
+		   1. CURRENT YEAR IN WORDS  (fills <span id="thisYear">)
+		   ========================================================= */
+		(function () {
 			
-			const d = new Date();
-			let year = d.getFullYear();
-			var yearOnesInWords = '';
-			var yearTensInWords = '';
+				const d = new Date();
+				let year = d.getFullYear();
+				var yearOnesInWords = '';
+				var yearTensInWords = '';
 			
-			var onesPlace = ['','-one','-two','-three','-four','-five','-six','-seven','-eight','-nine']; 
-			var teensPlace = ['ten','eleven','twelve','thirteen', 'fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
-			var tensPlace = ['twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety']; 
-			var s = year%10;
-				yearOnesInWords = onesPlace[s];
-				s = Math.floor((year-2000) / 10) - 2;
-				yearTensInWords = tensPlace[s];
+				var onesPlace = ['','-one','-two','-three','-four','-five','-six','-seven','-eight','-nine']; 
+				var teensPlace = ['ten','eleven','twelve','thirteen', 'fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+				var tensPlace = ['twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety']; 
+				var s = year%10;
+					yearOnesInWords = onesPlace[s];
+					s = Math.floor((year-2000) / 10) - 2;
+					yearTensInWords = tensPlace[s];
 				
-			console.log(s);
-			console.log(yearOnesInWords);
 		
-			var yearInWords = "two thousand " + yearTensInWords + yearOnesInWords;
-			document.getElementById("thisYear").innerHTML = yearInWords;
+				var yearInWords = "two thousand " + yearTensInWords + yearOnesInWords;
+				document.getElementById("thisYear").innerHTML = yearInWords;
 			
-			console.log(yearInWords);
+		})();
+
+		/* =========================================================
+		   2. LIGHTBOX for every <figure> with a photo
+		      - Plain figures: click/Enter enlarges the one photo.
+		      - .story-gallery figures: also load a GitHub folder and
+		        get arrows, counter, scroll and swipe.
+		   ========================================================= */
+		(function () {
+			/* ----- Settings you can change ----- */
+			var USER = "lcrampton";
+			var REPO = "lcrampton.github.io";
+			var BRANCH = "master";   // the branch name, not a folder
+			/* Backup list, used only if GitHub's folder listing cannot be reached.
+			   File names (or full links). The figure's own photo is skipped automatically. */
+			var BACKUP = {
+				"Github_Images/AfricaImages": [
+					"Big Daddy Dune.JPG", "Malolotja.jpg"
+				]
+			};
+
+			var overlay  = document.getElementById("sgLightbox");
+			var bigImg   = overlay.querySelector(".sg-big");
+			var bigCap   = overlay.querySelector(".sg-caption");
+			var bigCount = overlay.querySelector(".sg-lb-count");
+			var active = null;      // figure currently shown in the viewer
+			var lastFocus = null;   // element to return focus to on close
+			var wheelLock = false;  // keeps one scroll "notch" = one photo
+
+			/* ----- Small helpers ----- */
+			function rawUrl(path) {
+				return "https://raw.githubusercontent.com/" + USER + "/" + REPO + "/" + BRANCH + "/" +
+					path.split("/").map(encodeURIComponent).join("/");
+			}
+			function toUrl(p) { return /^https?:\/\//i.test(p) ? p : rawUrl(p); }
+			// "Red Dunes in Namibia.JPG" -> "Red Dunes in Namibia"
+			function nameToCaption(path) {
+				return decodeURIComponent(path.split("/").pop()).replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
+			}
+			// Compare photos by file name only, ignoring case and %20-style encoding.
+			function fileKey(url) {
+				try { url = decodeURIComponent(url); } catch (e) {}
+				return url.split("?")[0].split("/").pop().toLowerCase();
+			}
+
+			/* ----- Set up each figure (the YouTube figure has no <img>, so it is skipped) ----- */
+			document.querySelectorAll("figure").forEach(function (fig) {
+				var img = fig.querySelector("img");
+				if (!img || overlay.contains(fig)) return;
+				var cap = fig.querySelector("figcaption");
+				var counter = fig.querySelector(".sg-count");
+				var g = { i: 0, photos: [{ src: img.src, alt: img.alt, caption: cap ? cap.textContent : img.alt }] };
+
+				function show(n) {
+					var len = g.photos.length;
+					g.i = (n + len) % len;   // wraps around at either end
+					var p = g.photos[g.i];
+					img.src = p.src; img.alt = p.alt; if (cap) cap.textContent = p.caption;
+					refresh();
+				}
+				function refresh() {
+					fig.classList.toggle("single", g.photos.length < 2);
+					if (counter) counter.textContent = (g.i + 1) + " / " + g.photos.length;
+					if (active === g) paintViewer();
+				}
+				g.show = show;
+
+				// Every photo figure: clickable and keyboard-reachable.
+				fig.classList.add("sg-zoom", "single");
+				if (!fig.hasAttribute("tabindex")) fig.tabIndex = 0;
+				fig.addEventListener("click", function () { openViewer(g); });
+				fig.addEventListener("keydown", function (e) {
+					if (e.target !== fig) return;   // let the arrow buttons handle their own keys
+					if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openViewer(g); }
+					if (e.key === "ArrowLeft") show(g.i - 1);
+					if (e.key === "ArrowRight") show(g.i + 1);
+				});
+
+				// Gallery figures only from here on.
+				var folder = fig.getAttribute("data-folder");
+				if (!fig.classList.contains("story-gallery") || !folder || folder.indexOf("[") !== -1) return;
+
+				fig.querySelector(".sg-prev").addEventListener("click", function (e) { e.stopPropagation(); show(g.i - 1); });
+				fig.querySelector(".sg-next").addEventListener("click", function (e) { e.stopPropagation(); show(g.i + 1); });
+
+				function setPhotos(paths) {
+					var seen = {};
+					seen[fileKey(g.photos[0].src)] = true;   // the figure's own photo is already slide 1
+					paths.forEach(function (p) {
+						if (!p || p.indexOf("[") !== -1) return;   // skip unfilled placeholders
+						var src = toUrl(p), key = fileKey(src);
+						if (seen[key]) return;                      // skip duplicates
+						seen[key] = true;
+						var c = nameToCaption(src);
+						// Add the photo only once it actually loads, so a bad name never becomes an empty slide.
+						var test = new Image();
+						test.onload = function () { g.photos.push({ src: src, alt: c, caption: c }); refresh(); };
+						test.src = src;
+					});
+				}
+
+				// Ask GitHub for the folder's contents (public repos need no key); else use BACKUP.
+				fetch("https://api.github.com/repos/" + USER + "/" + REPO + "/contents/" +
+					  folder.split("/").map(encodeURIComponent).join("/") + "?ref=" + BRANCH)
+					.then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+					.then(function (files) {
+						setPhotos(files
+							.filter(function (f) { return f.type === "file" && /\.(jpe?g|png|gif|webp)$/i.test(f.name); })
+							.sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { numeric: true }); })
+							.map(function (f) { return f.path; }));
+					})
+					.catch(function () {
+						setPhotos((BACKUP[folder] || []).map(function (n) {
+							return /^https?:\/\//i.test(n) ? n : folder + "/" + n;
+						}));
+					});
+			});
+
+			/* ----- The shared enlarged viewer ----- */
+			function paintViewer() {
+				var p = active.photos[active.i];
+				bigImg.src = p.src; bigImg.alt = p.alt; bigCap.textContent = p.caption;
+				bigCount.textContent = (active.i + 1) + " / " + active.photos.length;
+				overlay.classList.toggle("single", active.photos.length < 2);
+			}
+			function openViewer(g) {
+				active = g; lastFocus = document.activeElement;
+				paintViewer();
+				overlay.hidden = false;
+				document.body.style.overflow = "hidden";   // stop the page scrolling behind
+				overlay.querySelector(".sg-close").focus();
+			}
+			function closeViewer() {
+				overlay.hidden = true; active = null;
+				document.body.style.overflow = "";
+				if (lastFocus) lastFocus.focus();
+			}
+			function step(d) { if (active && active.photos.length > 1) active.show(active.i + d); }
+
+			overlay.querySelector(".sg-close").addEventListener("click", closeViewer);
+			overlay.querySelector(".sg-lb-prev").addEventListener("click", function () { step(-1); });
+			overlay.querySelector(".sg-lb-next").addEventListener("click", function () { step(1); });
+			// Click the enlarged photo for the next one; click the dark backdrop to close.
+			bigImg.addEventListener("click", function () { step(1); });
+			overlay.addEventListener("click", function (e) { if (e.target === overlay) closeViewer(); });
+
+			// Mouse wheel / trackpad scroll moves through photos.
+			overlay.addEventListener("wheel", function (e) {
+				e.preventDefault();
+				if (wheelLock || Math.abs(e.deltaY) + Math.abs(e.deltaX) < 10) return;
+				step((e.deltaY || e.deltaX) > 0 ? 1 : -1);
+				wheelLock = true; setTimeout(function () { wheelLock = false; }, 350);
+			}, { passive: false });
+
+			// Phone swipes.
+			var startX = null;
+			overlay.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
+			overlay.addEventListener("touchend", function (e) {
+				if (startX === null) return;
+				var dx = e.changedTouches[0].clientX - startX;
+				if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+				startX = null;
+			});
+
+			// Keyboard: arrows to move, Escape to close, Tab stays inside the viewer.
+			document.addEventListener("keydown", function (e) {
+				if (overlay.hidden) return;
+				if (e.key === "Escape") closeViewer();
+				else if (e.key === "ArrowRight") step(1);
+				else if (e.key === "ArrowLeft") step(-1);
+				else if (e.key === "Tab") {
+					var btns = Array.prototype.filter.call(overlay.querySelectorAll("button"),
+						function (b) { return b.offsetParent !== null; });
+					var i = btns.indexOf(document.activeElement);
+					e.preventDefault();
+					btns[(i + (e.shiftKey ? -1 : 1) + btns.length) % btns.length].focus();
+				}
+			});
+		})();
+
+		/* =========================================================
+		   3. LIVE WHO COVID-19 DEATHS  (fills <span id="CovidGlobalDeaths">)
+		      Order: your JSON file -> WHO's table -> the typed number.
+		   ========================================================= */
+		(function () {
+			var el = document.querySelector("#CovidGlobalDeaths a") || document.getElementById("CovidGlobalDeaths");
+			if (!el) return;
+			var fallback = el.textContent;   // the hand-typed number stays if every source fails
+
+			// 1st choice: a small file your GitHub Action refreshes (same site, so never blocked).
+			var LOCAL_JSON = "https://lcrampton.github.io/data/covid-deaths.json";
+			// 2nd choice: WHO's own "latest counts" table (about 12 KB, updated weekly).
+			var WHO_CSV = "https://srhdpeuwpubsa.blob.core.windows.net/whdh/COVID/WHO-COVID-19-global-table-data.csv";
+
+			function show(n) {
+				if (n > 0 && isFinite(n)) el.textContent = Math.round(n).toLocaleString("en-US");
+			}
+			// Reads one CSV line, respecting quoted names such as "Bonaire, Saint Eustatius and Saba".
+			function splitCsv(line) {
+				var out = [], cur = "", q = false;
+				for (var i = 0; i < line.length; i++) {
+					var c = line[i];
+					if (c === '"') q = !q;
+					else if (c === "," && !q) { out.push(cur); cur = ""; }
+					else cur += c;
+				}
+				out.push(cur);
+				return out;
+			}
+			function fromWhoCsv(text) {
+				var lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(Boolean);
+				var head = splitCsv(lines[0]);
+				var col = head.indexOf("Deaths - cumulative total");
+				if (col < 0) throw new Error("column moved");
+				var total = 0, globalRow = null;
+				lines.slice(1).forEach(function (l) {
+					var r = splitCsv(l), v = parseFloat(r[col]);
+					if (/^global$/i.test(r[0].trim())) globalRow = v;
+					else if (!isNaN(v)) total += v;
+				});
+				return globalRow || total;   // use WHO's "Global" row if present, else add up countries
+			}
+
+			fetch(LOCAL_JSON, { cache: "no-cache" })
+				.then(function (r) { if (!r.ok) throw r; return r.json(); })
+				.then(function (d) { show(Number(d.cumulative_deaths)); })
+				.catch(function () {
+					return fetch(WHO_CSV)
+						.then(function (r) { if (!r.ok) throw r; return r.text(); })
+						.then(function (t) { show(fromWhoCsv(t)); });
+				})
+				.catch(function () { el.textContent = fallback; });
+		})();
 		</script>
     </body>
 	
